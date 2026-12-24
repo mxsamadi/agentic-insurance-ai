@@ -1,27 +1,32 @@
-
-# Virtual environment
+# Virtual environments
 .venv/
+venv/
 
-# API keys and secrets
+# Credentials and secrets
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
 
 # Python cache
 __pycache__/
 *.pyc
-
-# Testing cache
 .pytest_cache/
 
-# Trained machine learning models
+# Trained model artifacts
 *.pkl
 *.joblib
 
 # Vector database
 chroma_db/
 
-# IDE settings
+# IDE configuration
 .vscode/
 
-# Logs
+# Logs and temporary files
 *.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
