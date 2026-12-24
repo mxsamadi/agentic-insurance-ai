@@ -7,8 +7,8 @@ The application provides an interactive environment for
 insurance risk assessment, anomaly detection, and
 multi-agent fraud investigations using synthetic data.
 
-The demo is password-protected. Please contact me
-for demonstration access.
+The interactive demo is publicly accessible.
+
 
 # Agentic AI Insurance Risk & Fraud Detection Platform
 
@@ -50,7 +50,8 @@ platform rather than an automated claim denial system.
 - Human review flags and fail-closed guardrails
 - FastAPI REST API with Swagger documentation
 - Interactive Streamlit dashboard
-- Password-protected demonstration access
+- Publicly accessible cloud-hosted demonstration
+- Automated platform initialization
 - Automated API testing using Pytest
 
 ## System Architecture
@@ -226,26 +227,28 @@ Risk scores and anomalies are not proof of fraud.
 | Testing | Pytest, HTTPX |
 | Version Control | Git, GitHub |
 
+
 ## Repository Structure
 
-```text
-agentic-insurance-ai/
-├── agents/
-├── data/
-├── models/
-├── tools/
-├── workflows/
-├── knowledge_base/
-├── guardrails/
-├── evaluation/
-├── tests/
-├── api.py
-├── streamlit_app.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
-```
+| File or Folder | Purpose |
+|---|---|
+| `data/` | Synthetic insurance data generation and exploratory data analysis |
+| `models/` | XGBoost and Isolation Forest model training |
+| `tools/` | Data retrieval, model inference, and knowledge retrieval |
+| `agents/` | Specialized AI agents |
+| `workflows/` | LangGraph orchestration and shared workflow state |
+| `knowledge_base/` | RAG documents, chunking, and embedding ingestion |
+| `guardrails/` | Safety controls and citation validation |
+| `evaluation/` | Model, retrieval, agent, and LLM evaluation |
+| `tests/` | Software and API testing |
+| `api.py` | FastAPI backend endpoints |
+| `streamlit_app.py` | Interactive Streamlit dashboard |
+| `initialize_platform.py` | Automated data, model, and knowledge base initialization |
+| `requirements.txt` | Python dependencies |
+| `.env.example` | Environment configuration template |
+| `.gitignore` | Git exclusions and credential protection |
+| `README.md` | Project documentation |
+
 
 ## Local Installation
 
@@ -288,21 +291,12 @@ Create a `.env` file in the project root:
 OPENAI_API_KEY=your_openai_api_key
 ```
 
-Create `.streamlit/secrets.toml`:
-
-```toml
-DEMO_PASSWORD = "your_demo_password"
-```
-
 Never commit actual credentials to version control.
 
 ### 5. Initialize data, models, and knowledge base
 
 ```bash
-python -m data.generate_data
-python -m models.train_risk_model
-python -m models.train_anomaly_model
-python -m knowledge_base.ingest
+python initialize_platform.py
 ```
 
 ### 6. Launch the dashboard
@@ -376,16 +370,23 @@ The architecture demonstrates potential applications in:
 - Regulatory compliance
 - Enterprise AI decision support
 
+
 ## Limitations
 
 This project is a portfolio demonstration using
 synthetic data and fictional investigation guidelines.
 
 The models are not validated for real-world insurance
-decisions. LLM-based validation may miss unsupported
-statements. Shared-password authentication and
-session-level usage limits are demonstration controls,
-not production-grade security.
+decisions, and fraud risk scores are not calibrated
+probabilities of fraud.
+
+LLM-based validation may miss unsupported statements,
+and citation validation does not guarantee factual
+correctness.
+
+The public demonstration is not a production-grade
+system and requires additional security, rate limiting,
+and API cost controls.
 
 Production deployment would require additional
 model validation, calibration, security controls,
