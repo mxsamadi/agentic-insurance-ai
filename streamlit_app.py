@@ -4,7 +4,6 @@ import pandas as pd
 import plotly.graph_objects as go
 import os
 
-from guardrails.authentication import require_authentication
 from initialize_platform import initialize_platform
 
 
@@ -13,11 +12,6 @@ st.set_page_config(
     page_icon="🛡️",
     layout="wide"
 )
-
-
-# Authentication
-if not require_authentication():
-    st.stop()
 
 
 # Configure OpenAI credentials
