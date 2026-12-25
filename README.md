@@ -1,3 +1,18 @@
+## Project Overview
+
+An end-to-end Agentic AI platform that combines traditional machine learning, Generative AI, and multi-agent orchestration to support insurance fraud investigations.
+
+The platform uses a synthetic dataset of 20,000 insurance claims and integrates two complementary machine learning models: XGBoost for supervised fraud risk assessment and Isolation Forest for unsupervised anomaly detection.
+
+A multi-agent architecture built with LangGraph enables a Supervisor Agent to dynamically select specialized agents based on the user's investigation request.
+
+Retrieval-Augmented Generation (RAG), powered by OpenAI embeddings and ChromaDB, grounds investigation recommendations in documented synthetic insurance guidelines. Validation mechanisms, citation verification, and human review flags help reduce the risk of unsupported conclusions.
+
+The platform incorporates retrieval evaluation metrics, adversarial guardrail testing, and an LLM-as-a-Judge framework to assess AI-generated report quality.
+
+A FastAPI backend, automated API tests, and an interactive Streamlit application support integration, testing, and cloud deployment.
+
+The objective is not to automatically determine whether a claim is fraudulent, but to provide evidence-based decision support for insurance investigators.
 
 ## Live Demo
 
